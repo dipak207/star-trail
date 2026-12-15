@@ -1,0 +1,1302 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Explore ten night sky photos with interactive labels for Jupiter, Mars and the stars of Leo, Gemini and Orion."><title>Night sky · 15 December 2026</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09101d;color:#eaf1ff;font:15px system-ui,sans-serif}main{max-width:1250px;margin:auto;padding:24px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}h1{font-size:clamp(25px,3vw,36px);font-weight:550;letter-spacing:-1.1px;margin:3px 0 10px}small{color:#92b7db;font-size:12px;letter-spacing:1.8px;font-weight:600}button{font:inherit;cursor:pointer;background:#172337;color:#d9e6f7;border:1px solid #2c4159;padding:8px 12px;border-radius:8px}button:hover,button:focus-visible{border-color:#8cc9ff}button.active{background:#bce3ff;color:#0b2033}nav{display:grid;grid-template-columns:repeat(10,1fr);margin:15px 0;gap:6px}nav button{font-size:14px;padding:10px 1px;font-variant-numeric:tabular-nums}section{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:20px}#frame{display:grid;place-items:center;background:#050912;border-radius:12px;overflow:hidden;position:relative}#glass{grid-area:1/1;position:relative;width:100%}#sky{width:100%;display:block}svg{position:absolute;inset:0;width:100%;height:100%;overflow:hidden}svg g{cursor:pointer}aside{padding:8px 0}#list{max-height:430px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#50677c #09101d}#list button{background:none;display:flex;align-items:center;text-align:left;justify-content:space-between;gap:5px;border-radius:0;width:100%;border:0;border-bottom:1px solid #203048;font-size:15px;padding:12px 6px}#list span{font-size:12px;color:#a9bdd3}#list button:hover,#list button.on{background:#213655}.planet{color:#ffca77!important}p{line-height:1.55;color:#b9cbe0;margin:10px 0 18px}footer{border-top:1px solid #263249;padding-top:14px;margin-top:18px;color:#90a9bf;font-size:13px;line-height:1.6}.row{margin-top:10px;font-size:13px;color:#9bb3ce}.star{color:#9de6ff}#status{font-size:14px;min-height:64px}#mode{display:flex;gap:5px}#mode button{font-size:14px}#frame.portrait #glass{max-width:505px}@media(max-width:920px){main{padding:12px}section{grid-template-columns:1fr;gap:8px}nav{grid-template-columns:repeat(5,1fr)}nav button{font-size:12px}#status{min-height:0}#list{max-height:none}#list button{padding:10px 4px}#frame.portrait #glass{max-width:440px}}
+</style></head><body>
+<main><header><div><small>15 DECEMBER 2026 &nbsp; / &nbsp; 10 PHOTOS</small><h1>Night sky atlas</h1></div><div id="mode"><button>Photo</button><button>Labels</button><button>Star map</button></div></header>
+<nav></nav><section><div><div id="frame"><div id="glass"><img id="sky" alt="Original night sky photograph"><svg id="plot" aria-label="Matched celestial positions"></svg></div></div>
+<div class="row"><span id="clock"></span><span><b class="planet">●</b> Planet &nbsp; <b class="star">●</b> Star</span></div></div>
+<aside><small id="count"></small><p id="status"></p><div id="list"></div></aside></section>
+<footer>Choose a time, then select a name to locate it. Select it again to restore the main labels. Star map shows measured positions with enlarged symbols. Fainter matches appear in the list. Some constellations are only partly in view.<br>Times are from the filenames, assumed to be IST. Matches use the Hipparcos catalogue, PyEphem and JPL DE421. Stars and planets are plotted in the original photo orientation. The moving flashes are excluded.</footer></main>
+<script>
+const data=[
+ {
+  "t": "01:19:08",
+  "stars": [
+   {
+    "n": "Capella",
+    "c": "Auriga",
+    "x": 1605,
+    "y": 4,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Menkalinan",
+    "c": "Auriga",
+    "x": 1368,
+    "y": 89,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 829,
+    "y": 471,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Elnath",
+    "c": "Taurus",
+    "x": 1603,
+    "y": 552,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 753,
+    "y": 567,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alhena",
+    "c": "Gemini",
+    "x": 1147,
+    "y": 910,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Betelgeuse",
+    "c": "Orion",
+    "x": 1445,
+    "y": 1169,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 713,
+    "y": 1199,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Bellatrix",
+    "c": "Orion",
+    "x": 1680,
+    "y": 1206,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "ε Geminorum",
+    "c": "Gemini",
+    "x": 1113,
+    "y": 678,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Geminorum",
+    "c": "Gemini",
+    "x": 1241,
+    "y": 747,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/011908.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:20:11",
+  "stars": [
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 749,
+    "y": 571,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 668,
+    "y": 683,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alhena",
+    "c": "Gemini",
+    "x": 1110,
+    "y": 1041,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Betelgeuse",
+    "c": "Orion",
+    "x": 1445,
+    "y": 1320,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 653,
+    "y": 1351,
+    "p": false,
+    "main": true
+   }
+  ],
+  "src": "photos/012011.jpg",
+  "portrait": true
+ },
+ {
+  "t": "01:29:09",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 970,
+    "y": 853,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 1007,
+    "y": 1119,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1592,
+    "y": 652,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1007,
+    "y": 934,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 789,
+    "y": 1006,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 1165,
+    "y": 440,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 359,
+    "y": 636,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 685,
+    "y": 787,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 108,
+    "y": 1004,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Leonis",
+    "c": "Leo",
+    "x": 733,
+    "y": 1383,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/012909.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:29:46",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 984,
+    "y": 865,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 1010,
+    "y": 1125,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1610,
+    "y": 686,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1020,
+    "y": 942,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 799,
+    "y": 1005,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "β Cancri",
+    "c": "Cancer",
+    "x": 1102,
+    "y": 171,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Cancri",
+    "c": "Cancer",
+    "x": 854,
+    "y": 387,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Hydrae",
+    "c": "Hydra",
+    "x": 1184,
+    "y": 395,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ι Cancri",
+    "c": "Cancer",
+    "x": 546,
+    "y": 404,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 1197,
+    "y": 456,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 383,
+    "y": 622,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ο Leonis",
+    "c": "Leo",
+    "x": 1083,
+    "y": 764,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 702,
+    "y": 784,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Leonis",
+    "c": "Leo",
+    "x": 639,
+    "y": 824,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "η Leonis",
+    "c": "Leo",
+    "x": 889,
+    "y": 930,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 121,
+    "y": 979,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Leonis",
+    "c": "Leo",
+    "x": 699,
+    "y": 980,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Leonis",
+    "c": "Leo",
+    "x": 726,
+    "y": 1384,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/012946.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:34:45",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 982,
+    "y": 1063,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 970,
+    "y": 1346,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 530,
+    "y": 71,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1334,
+    "y": 137,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 656,
+    "y": 152,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1641,
+    "y": 970,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1005,
+    "y": 1150,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 772,
+    "y": 1185,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1249,
+    "y": 35,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Hydrae",
+    "c": "Hydra",
+    "x": 1239,
+    "y": 629,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 1243,
+    "y": 688,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 433,
+    "y": 739,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 714,
+    "y": 941,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ο Leonis",
+    "c": "Leo",
+    "x": 1094,
+    "y": 976,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 105,
+    "y": 1057,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "η Leonis",
+    "c": "Leo",
+    "x": 876,
+    "y": 1115,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Leonis",
+    "c": "Leo",
+    "x": 677,
+    "y": 1141,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013445.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:34:53",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 981,
+    "y": 1062,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 971,
+    "y": 1346,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 530,
+    "y": 70,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1334,
+    "y": 136,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 656,
+    "y": 151,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1641,
+    "y": 971,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1006,
+    "y": 1150,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 772,
+    "y": 1185,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1249,
+    "y": 34,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "κ Geminorum",
+    "c": "Gemini",
+    "x": 766,
+    "y": 151,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ι Cancri",
+    "c": "Cancer",
+    "x": 627,
+    "y": 555,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Cancri",
+    "c": "Cancer",
+    "x": 925,
+    "y": 578,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Hydrae",
+    "c": "Hydra",
+    "x": 1241,
+    "y": 626,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 432,
+    "y": 740,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 714,
+    "y": 941,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ο Leonis",
+    "c": "Leo",
+    "x": 1095,
+    "y": 975,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 105,
+    "y": 1057,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "η Leonis",
+    "c": "Leo",
+    "x": 877,
+    "y": 1114,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013453.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:36:15",
+  "stars": [
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 119,
+    "y": 944,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 410,
+    "y": 966,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 1409,
+    "y": 561,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 1325,
+    "y": 681,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 292,
+    "y": 750,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 319,
+    "y": 988,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1315,
+    "y": 1349,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 476,
+    "y": 1632,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 448,
+    "y": 83,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 756,
+    "y": 430,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ι Cancri",
+    "c": "Cancer",
+    "x": 932,
+    "y": 635,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Leonis",
+    "c": "Leo",
+    "x": 339,
+    "y": 656,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 543,
+    "y": 702,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "κ Geminorum",
+    "c": "Gemini",
+    "x": 1317,
+    "y": 791,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "η Leonis",
+    "c": "Leo",
+    "x": 359,
+    "y": 858,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Geminorum",
+    "c": "Gemini",
+    "x": 1495,
+    "y": 864,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Cancri",
+    "c": "Cancer",
+    "x": 899,
+    "y": 929,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ο Leonis",
+    "c": "Leo",
+    "x": 496,
+    "y": 1084,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "β Cancri",
+    "c": "Cancer",
+    "x": 1050,
+    "y": 1198,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Hydrae",
+    "c": "Hydra",
+    "x": 838,
+    "y": 1239,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 779,
+    "y": 1245,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1416,
+    "y": 1269,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013615.jpg",
+  "portrait": true
+ },
+ {
+  "t": "01:36:22",
+  "stars": [
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 120,
+    "y": 945,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 411,
+    "y": 967,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 1410,
+    "y": 561,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 1326,
+    "y": 681,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 293,
+    "y": 750,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 324,
+    "y": 989,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1316,
+    "y": 1349,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 477,
+    "y": 1634,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "μ Ursae Majoris",
+    "c": "Ursa Major",
+    "x": 449,
+    "y": 84,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 756,
+    "y": 431,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ι Cancri",
+    "c": "Cancer",
+    "x": 933,
+    "y": 637,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Leonis",
+    "c": "Leo",
+    "x": 341,
+    "y": 655,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 544,
+    "y": 704,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "κ Geminorum",
+    "c": "Gemini",
+    "x": 1322,
+    "y": 789,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "η Leonis",
+    "c": "Leo",
+    "x": 362,
+    "y": 860,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Geminorum",
+    "c": "Gemini",
+    "x": 1496,
+    "y": 866,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Cancri",
+    "c": "Cancer",
+    "x": 899,
+    "y": 929,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ο Leonis",
+    "c": "Leo",
+    "x": 494,
+    "y": 1083,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 778,
+    "y": 1242,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1417,
+    "y": 1270,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013622.jpg",
+  "portrait": true
+ },
+ {
+  "t": "01:39:29",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 1036,
+    "y": 1215,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 1079,
+    "y": 1513,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1207,
+    "y": 259,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 430,
+    "y": 329,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 564,
+    "y": 384,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1674,
+    "y": 999,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1077,
+    "y": 1301,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 847,
+    "y": 1383,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1110,
+    "y": 177,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "β Cancri",
+    "c": "Cancer",
+    "x": 1119,
+    "y": 536,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "δ Cancri",
+    "c": "Cancer",
+    "x": 893,
+    "y": 739,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 1224,
+    "y": 790,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 433,
+    "y": 991,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 747,
+    "y": 1142,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013929.jpg",
+  "portrait": false
+ },
+ {
+  "t": "01:39:36",
+  "stars": [
+   {
+    "n": "Jupiter",
+    "c": "Leo",
+    "x": 1037,
+    "y": 1212,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Mars",
+    "c": "Leo",
+    "x": 1079,
+    "y": 1510,
+    "p": true,
+    "main": true
+   },
+   {
+    "n": "Procyon",
+    "c": "Canis Minor",
+    "x": 1209,
+    "y": 251,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Castor",
+    "c": "Gemini",
+    "x": 431,
+    "y": 325,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Pollux",
+    "c": "Gemini",
+    "x": 565,
+    "y": 380,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Alphard",
+    "c": "Hydra",
+    "x": 1674,
+    "y": 998,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Regulus",
+    "c": "Leo",
+    "x": 1077,
+    "y": 1298,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Algieba",
+    "c": "Leo",
+    "x": 846,
+    "y": 1379,
+    "p": false,
+    "main": true
+   },
+   {
+    "n": "Gomeisa",
+    "c": "Canis Minor",
+    "x": 1110,
+    "y": 172,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Hydrae",
+    "c": "Hydra",
+    "x": 1211,
+    "y": 727,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ζ Hydrae",
+    "c": "Hydra",
+    "x": 1228,
+    "y": 785,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "α Lyncis",
+    "c": "Lynx",
+    "x": 433,
+    "y": 987,
+    "p": false,
+    "main": false
+   },
+   {
+    "n": "ε Leonis",
+    "c": "Leo",
+    "x": 747,
+    "y": 1138,
+    "p": false,
+    "main": false
+   }
+  ],
+  "src": "photos/013936.jpg",
+  "portrait": false
+ }
+], $=s=>document.querySelector(s);let idx=4,mode=1,sel=-1;
+const ns=document.querySelector('nav'),modes=[...document.querySelectorAll('#mode button')];
+data.forEach((d,i)=>{let b=document.createElement('button');b.textContent=d.t;b.onclick=()=>{idx=i;sel=-1;draw()};ns.append(b)});
+modes.forEach((b,i)=>b.onclick=()=>{mode=i;draw()});
+function choose(j){sel=sel===j?-1:j;if(!mode)mode=1;draw()}
+function draw(){
+const d=data[idx],w=d.portrait?1536:2048,h=d.portrait?2048:1536;
+[...ns.children].forEach((b,i)=>b.classList.toggle('active',i===idx));modes.forEach((b,i)=>b.classList.toggle('active',i===mode));
+$('#frame').className=d.portrait?'portrait':'';
+$('#glass').style.aspectRatio=w+'/'+h;
+if($('#sky').dataset.i!=idx){$('#sky').src=d.src;$('#sky').dataset.i=idx}
+$('#sky').style.visibility=mode===2?'hidden':'visible';$('#clock').textContent='Photo '+(idx+1)+' of 10   ·   '+d.t+' IST';
+$('#count').textContent=d.stars.length+' MATCHES';$('#status').textContent=sel>=0?d.stars[sel].n+'  ·  '+(d.stars[sel].p?'Planet in ':'Star in ')+d.stars[sel].c+'  ·  '+Math.round(d.stars[sel].x/w*100)+'% from the left, '+Math.round(d.stars[sel].y/h*100)+'% from the top.':idx<2?'Castor and Pollux mark Gemini. Look for Betelgeuse in Orion and Procyon in Canis Minor.':idx>=8?'Mars is just inside the bottom edge. Look above it for Regulus and bright Jupiter.':d.portrait?'From left to right, look for Mars, Regulus and Jupiter across the middle.':'Follow the bright group down from Jupiter to Regulus, then Mars. Only the middle object is a star.';
+let l=$('#list');l.innerHTML=d.stars.map((o,j)=>'<button class="'+(o.p?'planet ':'')+(j===sel?'on':'')+'">'+o.n+'<span>'+o.c+'</span></button>').join('');
+[...l.children].forEach((b,j)=>b.onclick=()=>choose(j));
+let g=$('#plot');g.setAttribute('viewBox','0 0 '+w+' '+h);let out='';
+let used=[];const f=window.innerWidth<620?60:40;
+if(mode) d.stars.forEach((o,j)=>{
+const {x,y,n}=o, on=sel===j,show=on||sel<0&&o.main,clr=o.p?'#ffca77':'#a8eaff';
+const r=on?32:o.p?23:18;
+if(!show&&mode!==2)return;
+out+='<g data-j="'+j+'"><title>'+n+' · '+o.c+'</title>';
+if(show)out+='<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="none" stroke="'+clr+'" stroke-width="'+(on?6:3.5)+'"/>';
+if(mode===2)out+='<circle cx="'+x+'" cy="'+y+'" r="'+(o.p?10:o.main?7:4)+'" fill="'+clr+'"/>';
+if(show){
+let tw=n.length*f*.59+22,th=f*1.36;let X,Y;
+let dirs=[1,-1];if(x>w*.7||n==='Castor'||n==='Algieba')dirs.reverse();
+outer:for(let dy of [0,-75,75,-145,145,225,-225])for(let sign of dirs){
+X=x+sign*(r+35)-(sign<0?tw:0);Y=Math.max(9,Math.min(h-th-9,y+dy-th/2));
+if(X<5||X+tw>w-5||used.some(([a,b,c,e])=>X<c+8&&X+tw>a-8&&Y<e+8&&Y+th>b-8)||d.stars.some((q,jj)=>j!==jj&&q.main&&q.x>X-30&&q.x<X+tw+30&&q.y>Y-30&&q.y<Y+th+30))continue;
+break outer}
+used.push([X,Y,X+tw,Y+th]);let ex=x<X?X:X+tw,ey=Y+th/2,ang=Math.atan2(ey-y,ex-x);
+out+='<line x1="'+(x+Math.cos(ang)*r)+'" y1="'+(y+Math.sin(ang)*r)+'" x2="'+ex+'" y2="'+ey+'" stroke="'+clr+'" stroke-width="3"/><rect x="'+X+'" y="'+Y+'" width="'+tw+'" height="'+th+'" rx="10" fill="#081222" fill-opacity=".87"/><text x="'+(X+tw/2)+'" y="'+(Y+th/2+f*.34)+'" text-anchor="middle" font-family="system-ui" font-size="'+f+'" font-weight="540" fill="'+clr+'">'+n+'</text>'}
+out+='</g>'});
+g.innerHTML=out;g.querySelectorAll('g').forEach(q=>q.onclick=()=>choose(+q.dataset.j))}
+window.addEventListener('resize',draw);draw();
+</script></body></html>
